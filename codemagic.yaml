@@ -20,7 +20,7 @@ workflows:
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
         # Se completa cuando exista el registro de la app en App Store Connect:
-        APP_STORE_APP_ID: "PENDIENTE"
+        APP_STORE_APP_ID: "6851945836"
       node: 20
       xcode: latest
       cocoapods: default
