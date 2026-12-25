@@ -5,7 +5,7 @@
 
 workflows:
   ios-testflight:
-    name: Galleros: Pelea y Gana — iOS TestFlight
+    name: "Galleros: Pelea y Gana — iOS TestFlight"
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
@@ -26,7 +26,7 @@ workflows:
       cocoapods: default
     scripts:
       - name: Instalar dependencias de Node
-        script: npm ci
+        script: npm install
       - name: Sincronizar Capacitor (copia www y corre pod install en el Mac)
         script: npx cap sync ios
       - name: Aplicar perfil de firma de App Store
