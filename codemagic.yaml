@@ -11,7 +11,7 @@ workflows:
     integrations:
       # Nombre de la integración de App Store Connect en Codemagic (se crea una vez, con una
       # llave API de App Store Connect generada por el dueño; la llave NO va en este archivo).
-      app_store_connect: App Store Connect La Grandeza
+      app_store_connect: Codemagic
     environment:
       ios_signing:
         distribution_type: app_store
