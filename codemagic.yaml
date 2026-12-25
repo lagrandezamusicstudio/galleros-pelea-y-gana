@@ -30,7 +30,7 @@ workflows:
       - name: Sincronizar Capacitor (copia www y corre pod install en el Mac)
         script: npx cap sync ios
       - name: Aplicar perfil de firma de App Store
-        script: xcode-project use-profile
+        script: xcode-project use-profiles
       - name: Compilar el IPA
         script: |
           xcode-project build-ipa \
