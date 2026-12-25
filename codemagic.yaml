@@ -1,0 +1,46 @@
+# Galleros: Pelea y Gana — compilación iOS y subida a TestFlight vía Codemagic.
+# SIN credenciales en este archivo: la firma y la subida usan la integración de
+# App Store Connect que se crea dentro de la cuenta de Codemagic del dueño.
+# OJO: el bundle id es PROPUESTO (pendiente de confirmación del dueño).
+
+workflows:
+  ios-testflight:
+    name: Galleros: Pelea y Gana — iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      # Nombre de la integración de App Store Connect en Codemagic (se crea una vez, con una
+      # llave API de App Store Connect generada por el dueño; la llave NO va en este archivo).
+      app_store_connect: App Store Connect La Grandeza
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.branlygarcia.galleros
+      vars:
+        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+        # Se completa cuando exista el registro de la app en App Store Connect:
+        APP_STORE_APP_ID: "PENDIENTE"
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Instalar dependencias de Node
+        script: npm ci
+      - name: Sincronizar Capacitor (copia www y corre pod install en el Mac)
+        script: npx cap sync ios
+      - name: Aplicar perfil de firma de App Store
+        script: xcode-project use-profile
+      - name: Compilar el IPA
+        script: |
+          xcode-project build-ipa \
+            --workspace "$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
